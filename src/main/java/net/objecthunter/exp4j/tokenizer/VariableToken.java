@@ -19,6 +19,7 @@ package net.objecthunter.exp4j.tokenizer;
  * represents a setVariable used in an expression
  */
 public class VariableToken extends Token {
+
     private final String name;
 
     /**
@@ -27,7 +28,7 @@ public class VariableToken extends Token {
      * @return the name
      */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

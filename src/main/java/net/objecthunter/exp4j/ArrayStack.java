@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package net.objecthunter.exp4j;
 
 import java.util.EmptyStackException;
@@ -35,43 +34,29 @@ class ArrayStack {
 
     ArrayStack(int initialCapacity) {
         if (initialCapacity <= 0) {
-            throw new IllegalArgumentException(
-                    "Stack's capacity must be positive");
+            throw new IllegalArgumentException("Stack's capacity must be positive");
         }
-
         data = new double[initialCapacity];
         idx = -1;
     }
 
     void push(double value) {
-        if (idx + 1 == data.length) {
-            double[] temp = new double[(int) (data.length * 1.2) + 1];
-            System.arraycopy(data, 0, temp, 0, data.length);
-            data = temp;
-        }
-
-        data[++idx] = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     double peek() {
-        if (idx == -1) {
-            throw new EmptyStackException();
-        }
-        return data[idx];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     double pop() {
-        if (idx == -1) {
-            throw new EmptyStackException();
-        }
-        return data[idx--];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean isEmpty() {
-        return idx == -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     int size() {
-        return idx + 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

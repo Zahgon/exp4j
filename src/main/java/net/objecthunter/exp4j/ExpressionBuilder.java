@@ -13,14 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package net.objecthunter.exp4j;
 
 import net.objecthunter.exp4j.function.Function;
 import net.objecthunter.exp4j.function.Functions;
 import net.objecthunter.exp4j.operator.Operator;
 import net.objecthunter.exp4j.shuntingyard.ShuntingYard;
-
 import java.util.*;
 
 /**
@@ -61,8 +59,7 @@ public class ExpressionBuilder {
      * @return the ExpressionBuilder instance
      */
     public ExpressionBuilder function(Function function) {
-        this.userFunctions.put(function.getName(), function);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,10 +69,7 @@ public class ExpressionBuilder {
      * @return the ExpressionBuilder instance
      */
     public ExpressionBuilder functions(Function... functions) {
-        for (Function f : functions) {
-            this.userFunctions.put(f.getName(), f);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,10 +79,7 @@ public class ExpressionBuilder {
      * @return the ExpressionBuilder instance
      */
     public ExpressionBuilder functions(List<Function> functions) {
-        for (Function f : functions) {
-            this.userFunctions.put(f.getName(), f);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,8 +89,7 @@ public class ExpressionBuilder {
      * @return the ExpressionBuilder instance
      */
     public ExpressionBuilder variables(Set<String> variableNames) {
-        this.variableNames.addAll(variableNames);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,8 +99,7 @@ public class ExpressionBuilder {
      * @return the ExpressionBuilder instance
      */
     public ExpressionBuilder variables(String... variableNames) {
-        Collections.addAll(this.variableNames, variableNames);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,13 +109,11 @@ public class ExpressionBuilder {
      * @return the ExpressionBuilder instance
      */
     public ExpressionBuilder variable(String variableName) {
-        this.variableNames.add(variableName);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExpressionBuilder implicitMultiplication(boolean enabled) {
-        this.implicitMultiplication = enabled;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,9 +123,7 @@ public class ExpressionBuilder {
      * @return the ExpressionBuilder instance
      */
     public ExpressionBuilder operator(Operator operator) {
-        this.checkOperatorSymbol(operator);
-        this.userOperators.put(operator.getSymbol(), operator);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void checkOperatorSymbol(Operator op) {
@@ -157,10 +142,7 @@ public class ExpressionBuilder {
      * @return the ExpressionBuilder instance
      */
     public ExpressionBuilder operator(Operator... operators) {
-        for (Operator o : operators) {
-            this.operator(o);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,10 +152,7 @@ public class ExpressionBuilder {
      * @return the ExpressionBuilder instance
      */
     public ExpressionBuilder operator(List<Operator> operators) {
-        for (Operator o : operators) {
-            this.operator(o);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -182,25 +161,6 @@ public class ExpressionBuilder {
      * @return an {@link Expression} instance which can be used to evaluate the result of the expression
      */
     public Expression build() {
-        if (expression.length() == 0) {
-            throw new IllegalArgumentException("The expression can not be empty");
-        }
-
-        /* set the constants' varibale names */
-        variableNames.add("pi");
-        variableNames.add("π");
-        variableNames.add("e");
-        variableNames.add("φ");
-
-        /* Check if there are duplicate vars/functions */
-        for (String var : variableNames) {
-            if (Functions.getBuiltinFunction(var) != null || userFunctions.containsKey(var)) {
-                throw new IllegalArgumentException("A variable can not have the same name as a function [" + var + "]");
-            }
-        }
-
-        return new Expression(ShuntingYard.convertToRPN(this.expression, this.userFunctions, this.userOperators,
-                this.variableNames, this.implicitMultiplication), this.userFunctions.keySet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

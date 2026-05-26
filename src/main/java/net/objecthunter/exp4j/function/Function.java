@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package net.objecthunter.exp4j.function;
 
 /**
@@ -33,15 +32,13 @@ public abstract class Function {
      */
     public Function(String name, int numArguments) {
         if (numArguments < 0) {
-            throw new IllegalArgumentException("The number of function arguments can not be less than 0 for '" +
-                    name + "'");
+            throw new IllegalArgumentException("The number of function arguments can not be less than 0 for '" + name + "'");
         }
         if (!isValidFunctionName(name)) {
             throw new IllegalArgumentException("The function name '" + name + "' is invalid");
         }
         this.name = name;
         this.numArguments = numArguments;
-
     }
 
     /**
@@ -59,7 +56,7 @@ public abstract class Function {
      * @return the name
      */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,7 +65,7 @@ public abstract class Function {
      * @return the number of arguments
      */
     public int getNumArguments() {
-        return numArguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,38 +84,10 @@ public abstract class Function {
      * Function can be safely ignored. Checks for function name validity can be done using Character.isLetter() et al.
      */
     public static char[] getAllowedFunctionCharacters() {
-        char[] chars = new char[53];
-        int count = 0;
-        for (int i = 65; i < 91; i++) {
-            chars[count++] = (char) i;
-        }
-        for (int i = 97; i < 123; i++) {
-            chars[count++] = (char) i;
-        }
-        chars[count] = '_';
-        return chars;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isValidFunctionName(final String name) {
-        if (name == null) {
-            return false;
-        }
-
-        final int size = name.length();
-
-        if (size == 0) {
-            return false;
-        }
-
-        for (int i = 0; i < size; i++) {
-            final char c = name.charAt(i);
-            if (Character.isLetter(c) || c == '_') {
-                continue;
-            } else if (Character.isDigit(c) && i > 0) {
-                continue;
-            }
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

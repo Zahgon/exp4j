@@ -19,6 +19,7 @@ package net.objecthunter.exp4j.tokenizer;
  * Represents a number in the expression
  */
 public final class NumberToken extends Token {
+
     private final double value;
 
     /**
@@ -41,6 +42,6 @@ public final class NumberToken extends Token {
      * @return the value
      */
     public double getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

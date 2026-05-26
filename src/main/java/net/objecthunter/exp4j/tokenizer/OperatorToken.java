@@ -21,6 +21,7 @@ import net.objecthunter.exp4j.operator.Operator;
  * Represents an operator used in expressions
  */
 public class OperatorToken extends Token {
+
     private final Operator operator;
 
     /**
@@ -42,6 +43,6 @@ public class OperatorToken extends Token {
      * @return the operator
      */
     public Operator getOperator() {
-        return operator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

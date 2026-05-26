@@ -21,7 +21,9 @@ import java.util.List;
  * Contains the validation result for a given {@link Expression}
  */
 public class ValidationResult {
+
     private final boolean valid;
+
     private final List<String> errors;
 
     /**
@@ -41,7 +43,7 @@ public class ValidationResult {
      * @return true if the validation was successful, false otherwise
      */
     public boolean isValid() {
-        return valid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,7 +52,7 @@ public class ValidationResult {
      * @return The List of errors
      */
     public List<String> getErrors() {
-        return errors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
